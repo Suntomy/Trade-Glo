@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <meta name="description" content="Global Pilgrim Trading — secure multi-market account portal.">
+  <title>GLOBAL PILGRIM TRADING</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/" aria-label="Global Pilgrim Trading home">
+        <span class="brand-mark">GP</span>
+        <span class="brand-copy"><strong>GLOBAL PILGRIM</strong><small>TRADING</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav">
+        <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#markets"><span>◫</span> Markets</a>
+        <a class="nav-link" href="#orders"><span>⇄</span> Orders</a>
+        <a class="nav-link" href="#account"><span>◎</span> Account</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="security-note"><span class="status-dot"></span><div><b>Protected workspace</b><small>Live financial activity is off</small></div></div>
+        <button class="side-logout" id="logoutBtn" hidden>Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Overview</b></div>
+        <div class="top-actions">
+          <span class="environment-pill"><i></i> SANDBOX / PRE-LAUNCH</span>
+          <button class="avatar" id="avatarBtn" aria-label="Account">GP</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="welcome-row">
+          <div><p class="eyebrow">GLOBAL ACCESS. CONTROLLED EXECUTION.</p><h1 id="welcomeTitle">Welcome to your trading workspace.</h1><p class="subhead">A unified view of your account, market access and broker-connected services.</p></div>
+          <div class="date-chip" id="todayLabel"></div>
+        </div>
+
+        <div class="notice-banner">
+          <div class="notice-icon">!</div>
+          <div><b>Pre-launch mode</b><p>Trading, payments and custody are disabled. Market quotes and portfolio values are not connected to live providers.</p></div>
+          <span class="notice-tag">LIVE OFF</span>
+        </div>
+
+        <section class="auth-panel panel" id="authPanel">
+          <div class="auth-intro"><div class="eyebrow">ACCOUNT ACCESS</div><h2>Sign in to continue</h2><p>Access is available only to activated accounts. New registrations remain pending compliance review.</p></div>
+          <div class="auth-tabs" role="tablist"><button class="auth-tab selected" data-mode="login">Sign in</button><button class="auth-tab" data-mode="register">Create account</button></div>
+          <form id="authForm" class="auth-form">
+            <label id="nameWrap" hidden>Full name<input name="fullName" autocomplete="name" minlength="2" maxlength="160" placeholder="Your legal name"></label>
+            <label>Email address<input name="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" minlength="12" required placeholder="At least 12 characters"></label>
+            <div id="extraFields" class="form-grid" hidden>
+              <label>Date of birth<input name="dob" type="date"></label>
+              <label>Country code<input name="countryCode" maxlength="2" placeholder="NG"></label>
+              <label class="span-two">Phone number<input name="phoneE164" type="tel" placeholder="+2348000000000"></label>
+            </div>
+            <button class="primary-btn" type="submit" id="authSubmit">Sign in securely <span>→</span></button>
+            <button type="button" class="text-btn" id="forgotBtn">Forgot password?</button>
+            <p class="form-message" id="authMessage" role="status"></p>
+          </form>
+        </section>
+
+        <section id="dashboard" hidden>
+          <div class="section-heading"><div><h2>Account overview</h2><p>Your account status and platform readiness.</p></div><span class="account-state" id="accountState">ACCOUNT</span></div>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-top"><span>Available balance</span><span class="metric-icon">₦</span></div><strong>Not connected</strong><small>Ledger integration pending</small></article>
+            <article class="metric-card"><div class="metric-top"><span>Open positions</span><span class="metric-icon">⌁</span></div><strong>—</strong><small>Broker execution disabled</small></article>
+            <article class="metric-card"><div class="metric-top"><span>Account verification</span><span class="metric-icon">✓</span></div><strong id="kycValue">Pending</strong><small>Subject to compliance review</small></article>
+          </div>
+          <div class="section-heading market-heading" id="markets"><div><h2>Market access</h2><p>Supported market categories planned for broker integration.</p></div><span class="muted-chip">No live quotes</span></div>
+          <div class="market-grid">
+            <article class="market-card"><span class="market-symbol">EQ</span><div><b>Equities</b><small>Stocks and ETFs</small></div><span class="market-status">Planned</span></article>
+            <article class="market-card"><span class="market-symbol">FX</span><div><b>Foreign exchange</b><small>Currency pairs</small></div><span class="market-status">Planned</span></article>
+            <article class="market-card"><span class="market-symbol">FI</span><div><b>Fixed income</b><small>Bonds and funds</small></div><span class="market-status">Planned</span></article>
+            <article class="market-card"><span class="market-symbol">DM</span><div><b>Derivatives</b><small>Where permitted</small></div><span class="market-status">Restricted</span></article>
+          </div>
+          <div class="section-heading" id="orders"><div><h2>Order workspace</h2><p>Order entry is visible for product planning only.</p></div></div>
+          <div class="order-placeholder panel"><div class="order-lock">⌑</div><div><b>Order placement is currently unavailable</b><p>Broker certification, regulatory permissions and risk-control sign-off are required before order submission can be enabled.</p></div><span class="lock-pill">DISABLED</span></div>
+          <div class="section-heading" id="account"><div><h2>Account details</h2><p>Profile information returned by the account service.</p></div></div>
+          <div class="profile-panel panel"><div><span>Full name</span><b id="profileName">—</b></div><div><span>Email</span><b id="profileEmail">—</b></div><div><span>Account role</span><b id="profileRole">—</b></div><div><span>Account status</span><b id="profileStatus">—</b></div></div>
+        </section>
+
+        <footer><span>© <span id="year"></span> GLOBAL PILGRIM TRADING</span><span>Security-first infrastructure · Independent agency model</span></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
