@@ -1,0 +1,100 @@
+openapi: 3.1.0
+info:
+  title: Global Pilgrim Trading — Agency Broker Adapter Contract
+  version: 0.1.0
+  description: Provider-neutral contract for negotiation and certification. Not a claim that a broker endpoint exists.
+servers:
+  - url: https://sandbox-broker.example.invalid
+    description: Placeholder only; replace with the contracted provider sandbox.
+security:
+  - oauth2: [orders:write, orders:read, executions:read]
+paths:
+  /v1/orders:
+    post:
+      operationId: submitOrder
+      summary: Submit an agency order using an idempotency key
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string, minLength: 16, maxLength: 128 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/OrderRequest' }
+      responses:
+        '202': { description: Accepted for broker processing, content: { application/json: { schema: { $ref: '#/components/schemas/OrderAck' } } } }
+        '400': { description: Invalid order }
+        '401': { description: Authentication failure }
+        '409': { description: Idempotency conflict }
+        '429': { description: Rate limited }
+        '503': { description: Broker unavailable }
+  /v1/orders/{brokerOrderId}:
+    get:
+      operationId: getOrder
+      parameters:
+        - in: path
+          name: brokerOrderId
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Current broker order state }
+        '404': { description: Not found }
+  /v1/executions:
+    get:
+      operationId: listExecutions
+      parameters:
+        - in: query
+          name: since
+          schema: { type: string, format: date-time }
+        - in: query
+          name: cursor
+          schema: { type: string }
+      responses:
+        '200': { description: Execution page; provider must support stable cursoring }
+  /v1/orders/{brokerOrderId}/cancel:
+    post:
+      operationId: cancelOrder
+      parameters:
+        - in: path
+          name: brokerOrderId
+          required: true
+          schema: { type: string }
+      responses:
+        '202': { description: Cancel request accepted; not proof of cancellation }
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://identity.example.invalid/oauth2/token
+          scopes:
+            orders:write: Submit and cancel orders
+            orders:read: Read order status
+            executions:read: Read fills and executions
+  schemas:
+    OrderRequest:
+      type: object
+      additionalProperties: false
+      required: [clientOrderId, instrumentId, assetClass, side, orderType, quantity, currency, timeInForce]
+      properties:
+        clientOrderId: { type: string, maxLength: 80 }
+        instrumentId: { type: string, maxLength: 80 }
+        assetClass: { type: string, enum: [equity, etf, bond, fx, future, option, fund, digital_asset] }
+        side: { type: string, enum: [buy, sell] }
+        orderType: { type: string, enum: [market, limit, stop, stop_limit] }
+        quantity: { type: string, pattern: '^[0-9]+(\\.[0-9]+)?$' }
+        limitPrice: { type: string }
+        currency: { type: string, pattern: '^[A-Z]{3}$' }
+        timeInForce: { type: string, enum: [day, gtc, ioc, fok] }
+    OrderAck:
+      type: object
+      required: [brokerOrderId, status, acceptedAt]
+      properties:
+        brokerOrderId: { type: string }
+        status: { type: string, enum: [accepted, rejected, pending] }
+        acceptedAt: { type: string, format: date-time }
+        venue: { type: string }
+        rejectionCode: { type: string }
